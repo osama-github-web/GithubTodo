@@ -2,9 +2,27 @@ import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { Platform } from 'react-native';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/useColorScheme';
+
+// Suppress React Native Web warnings before any components load
+if (Platform.OS === 'web') {
+  const originalWarn = console.warn;
+  console.warn = (...args) => {
+    const message = String(args[0]);
+    if (
+      message.includes('"shadow*" style props are deprecated') || 
+      message.includes('props.pointerEvents is deprecated') ||
+      message.includes('Use "boxShadow"') ||
+      message.includes('Use style.pointerEvents')
+    ) {
+      return; // Suppress these specific warnings
+    }
+    originalWarn.apply(console, args);
+  };
+}
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();

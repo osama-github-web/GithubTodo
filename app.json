@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "blog",
-    "slug": "blog",
+    "name": "GitHub Trending",
+    "slug": "github-trending",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
